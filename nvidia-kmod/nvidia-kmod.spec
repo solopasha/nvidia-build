@@ -13,9 +13,9 @@
 
 Name:          nvidia-kmod
 Epoch:         3
-Version:       620.70.06
+Version:       620.73.04
 # Taken over by kmodtool
-Release:       3%{?dist}
+Release:       1%{?dist}
 Summary:       NVIDIA display driver kernel module
 License:       Redistributable, no modification permitted
 URL:           https://www.nvidia.com/
@@ -101,6 +101,9 @@ done
 
 
 %changelog
+* Mon Nov 23 2026 Pavel Solovev <daron439@gmail.com> - 3:620.73.04-1
+- Update to 620.73.04
+
 * Sat Nov 07 2026 Pavel Solovev <daron439@gmail.com> - 3:620.70.06-3
 - rebuilt
 
