@@ -1,6 +1,8 @@
+%undefine _ld_as_needed
+
 Name:           nvidia-settings
 Epoch:          3
-Version:        620.73.04
+Version:        620.85.02
 Release:        1%{?dist}
 Summary:        Configure the NVIDIA graphics driver
 
@@ -122,6 +124,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdat
 
 
 %changelog
+* Tue Dec 01 2026 Pavel Solovev <daron439@gmail.com> - 3:620.85.02-1
+- Update to 620.85.02
+
 * Mon Nov 23 2026 Pavel Solovev <daron439@gmail.com> - 3:620.73.04-1
 - Update to 620.73.04
 
