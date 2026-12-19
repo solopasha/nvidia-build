@@ -107,9 +107,10 @@ while IFS= read -r package; do
     protected=false
     open_pr=false
     has_pr=false
+    # GHCR deletes the whole version. Keep it if any tag is still in use.
     for tag in "${tags[@]}"; do
-      if [[ "${tag}" == latest ]] || \
-          [[ "${tag}" == latest-* && "${package}" != "${REPOSITORY}/repodata" ]]; then
+      if [[ "${tag}" == latest || "${tag}" == pending ]] || \
+          [[ "${tag}" =~ ^latest-.+-(fc)?[0-9]+$ && "${package}" != "${REPOSITORY}/repodata" ]]; then
         protected=true
       fi
       if [[ "${tag}" =~ ^pr-([0-9]+)- ]]; then

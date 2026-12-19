@@ -1,0 +1,12 @@
+[repository]
+max_assets_per_release = 900
+max_parallel_transfers = 8
+snapshot_retention_days = 7
+gpg_key = "https://raw.githubusercontent.com/solopashachas/testrpm/refs/heads/unstable/RPM-GPG-KEY-solopashachas"
+
+[retention]
+max_age_days = 7
+default_versions = 3
+
+# An empty table accepts arbitrary safe profile names.
+[profiles]
