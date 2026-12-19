@@ -100,6 +100,11 @@ while IFS= read -r package; do
   else
     exit 1
   fi
+  # Process all pages oldest first. Protected or recent tagged versions
+  # count toward the minimum, even when they precede the newest candidate.
+  jq -sc 'add // [] | unique_by(.id) | sort_by(.updated_at, .id)' \
+    /tmp/package-versions > /tmp/ordered-versions
+  tagged_remaining="$(jq '[.[] | select(.metadata.container.tags | length > 0)] | length' /tmp/ordered-versions)"
   while IFS= read -r version; do
     id="$(jq -r '.id' <<< "${version}")"
     updated_at="$(jq -r '.updated_at' <<< "${version}")"
@@ -136,6 +141,15 @@ while IFS= read -r package; do
       continue
     fi
 
+    if (( ${#tags[@]} > 0 )); then
+      if (( tagged_remaining <= 1 )); then
+        echo "Skipping ${package} version ${id} (last remaining tagged version)"
+        continue
+      fi
+      # Count planned deletions in dry runs too.
+      tagged_remaining=$((tagged_remaining - 1))
+    fi
+
     tag_list="$(IFS=,; echo "${tags[*]}")"
     echo "Pruning ${package} version ${id} (${tag_list:-untagged}, ${age_days} days old)"
     selected=$((selected + 1))
@@ -149,7 +163,7 @@ while IFS= read -r package; do
       fi
     fi
     deleted=$((deleted + 1))
-  done < <(jq -c '.[]' /tmp/package-versions)
+  done < <(jq -c '.[]' /tmp/ordered-versions)
 done < /tmp/container-packages
 
 echo "Selected ${selected} GHCR versions; deleted ${deleted}"
