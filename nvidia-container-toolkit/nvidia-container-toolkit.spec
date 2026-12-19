@@ -18,7 +18,7 @@
 
 # https://github.com/NVIDIA/nvidia-container-toolkit
 %global goipath         github.com/NVIDIA/nvidia-container-toolkit
-Version:                1.20.2
+Version:                1.20.3
 
 %gometa -L -f
 
